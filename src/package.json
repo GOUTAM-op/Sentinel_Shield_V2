@@ -1,0 +1,4 @@
+{"name":"sentinelshield","productName":"SentinelShield","version":"0.3.0","description":"Windows endpoint security console","main":"main.js","author":"Goutam Kaity","license":"MIT",
+"scripts":{"start":"electron .","dist":"electron-builder --win nsis --x64"},
+"devDependencies":{"electron":"33.2.1","electron-builder":"25.1.8"},
+"build":{"appId":"dev.goutam.sentinelshield","productName":"SentinelShield","win":{"target":"nsis"},"nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true},"artifactName":"SentinelShield-Setup.${ext}"}}

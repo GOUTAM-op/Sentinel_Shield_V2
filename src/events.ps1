@@ -1,0 +1,5 @@
+$out = New-Object System.Collections.ArrayList
+try { Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational';Id=1116,1117;StartTime=(Get-Date).AddHours(-24)} -MaxEvents 100 -ErrorAction Stop | ForEach-Object { [void]$out.Add([pscustomobject]@{ k='def'; id=$_.Id; t=$_.TimeCreated.ToString('o'); m=(($_.Message -split [char]10)[0..3] -join ' ') }) } } catch {}
+try { Get-WinEvent -FilterHashtable @{LogName='System';Id=7045;StartTime=(Get-Date).AddHours(-24)} -MaxEvents 50 -ErrorAction Stop | ForEach-Object { [void]$out.Add([pscustomobject]@{ k='svc'; id=$_.Id; t=$_.TimeCreated.ToString('o'); m=('Service '+$_.Properties[0].Value+' ('+$_.Properties[1].Value+')') }) } } catch {}
+try { Get-WinEvent -FilterHashtable @{LogName='Security';Id=4698;StartTime=(Get-Date).AddHours(-24)} -MaxEvents 50 -ErrorAction Stop | ForEach-Object { $x=[xml]$_.ToXml(); $tn=($x.Event.EventData.Data | Where-Object { $_.Name -eq 'TaskName' }).'#text'; [void]$out.Add([pscustomobject]@{ k='task'; id=$_.Id; t=$_.TimeCreated.ToString('o'); m=('Scheduled task '+$tn) }) } } catch {}
+if ($out.Count -eq 0) { '[]' } else { @($out) | ConvertTo-Json -Compress }
